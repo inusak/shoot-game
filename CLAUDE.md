@@ -31,6 +31,18 @@ The game is structured as a fixed-timestep loop (`main.js`) driving a single `Ga
 
 **HUD** (`ui/hud.js`): All Canvas-drawn using `drawPixelText` / `drawPixelRect` from `renderer.js`. Owns its own blink timer. Overlay screens (menu, level complete, game over) are full-canvas draws called from `state.js`'s `render` switch.
 
+## Git Workflow
+
+After completing any meaningful change, Claude should commit and push to GitHub without waiting to be asked:
+
+```bash
+git add <specific files>
+git commit -m "descriptive message"
+git push
+```
+
+Commit granularity: one logical change per commit (feature, fix, refactor). Never batch unrelated changes.
+
 ## Key Conventions
 
 - `update(dt, ...)` receives seconds (not ms). `dt` is always the fixed `1/60` during physics.
